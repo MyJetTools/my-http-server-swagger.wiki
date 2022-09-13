@@ -183,7 +183,7 @@ pub enum DataSynchronizationPeriod {
 }
 ```
 
-Using http_path usecase
+#### Using http_path usecase
 
 ```rust
 
@@ -207,7 +207,7 @@ pub struct ReadLogsByProcessInputModel {
 
 ```
 
-http_form use case
+#### http_form use case
 ```rust
 #[derive(MyHttpInput)]
 pub struct AuthenticateInputContract {
@@ -218,6 +218,24 @@ pub struct AuthenticateInputContract {
     pub password: String,
 }
 ```
+
+#### validation case
+
+```rust
+#[derive(MyHttpInput)]
+pub struct AuthenticateInputContract {
+    #[http_form(description = "Email of user"; validator="validate_email")]
+    pub email: String,
+
+    #[http_form(description = "Password of user")]
+    pub password: String,
+}
+
+fn validate_email(ctx: &my_http_server::HttpContext, value: &str) -> Result<(), HttpFailResult> {
+    Ok(())
+}
+```
+
 
 ### Http output data
 
