@@ -83,8 +83,7 @@ async fn handle_request(
 
 ###  HTTP Input data
 
-Can be serialized from:
-
+field attributes can enable serialization of data from:
 * http_query;
 * http_header;
 * http_form - parameter of http_form goes into the field market with http_form attribute;
