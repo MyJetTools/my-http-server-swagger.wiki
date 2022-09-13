@@ -9,7 +9,7 @@ Welcome to the my-http-server-swagger wiki!
 * route = route of request. 
 * description - goes to swagger;
 * controller - goes to swagger;
-* input_data - optional - model with input request data;
+* input_data - optional - model with input request data (struct marked with #[derive(MyHttpInput)]);
 * result - array of elements {status_code: 200, description: "Ok response", model: "CryptoDepositAddressesResponse"}
   * model - is optional
 
