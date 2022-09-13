@@ -93,3 +93,16 @@ Can be serialized from:
 * http_body_type - is used - to specify type of body if we use http_body attribute;
 
 
+### Http output data
+
+Uses with serde_json:
+
+```rust
+#[derive(Serialize, Deserialize, Debug, MyHttpObjectStructure)]
+pub struct IsAliveResponse {
+    pub name: String,
+    pub time: String,
+    pub version: String,
+    pub env_info: Option<String>,
+}
+```
