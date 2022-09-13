@@ -1,6 +1,12 @@
 
 ## Creating structure which is going to be an Http Action 
 
+### Parameters which can be used
+
+* method: "GET", "POST", "PUT", "DELETE" etc.
+
+
+### Examples
 With input data
 ```rust
 
