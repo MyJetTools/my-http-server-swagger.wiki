@@ -92,6 +92,23 @@ Can be serialized from:
 * http_body - whole body goes to the field marked with http_body attribute. Can be used one time per http input model;
 * http_body_type - is used - to specify type of body if we use http_body attribute;
 
+General Example:
+```rust
+#[derive(MyHttpInput)]
+pub struct BulkDeleteInputContract {
+    #[http_query(name = "tableName"; description = "Name of a table")]
+    pub table_name: String,
+
+    #[http_query(name = "syncPeriod"; description = "Synchronization period"; default="Sec5")]
+    pub sync_period: DataSynchronizationPeriod,
+
+    #[http_body(
+        description = "PartitionToDelete1:[RowToDelete1, RowToDelete2, RowToDelete3],[PartitionToDelete1]:[RowToDelete1, RowToDelete2, RowToDelete3]"
+    )]
+    pub body: Vec<u8>,
+}
+```
+
 
 ### Http output data
 
