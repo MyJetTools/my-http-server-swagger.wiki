@@ -6,6 +6,12 @@ Welcome to the my-http-server-swagger wiki!
 ### Parameters which can be used
 
 * method: "GET", "POST", "PUT", "DELETE" etc.
+* route = route of request. 
+* description - goes to swagger;
+* controlelr - goes to swagger;
+* input_data - optional - model with input request data;
+* result - array of elements {status_code: 200, description: "Ok response", model: "CryptoDepositAddressesResponse"}
+** model - is optional
 
 
 ### Examples
