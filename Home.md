@@ -79,3 +79,17 @@ async fn handle_request(
 }
 
 ```
+
+
+###  HTTP Input data
+
+Can be serialized from:
+
+* http_query;
+* http_header;
+* http_form - parameter of http_form goes into the field market with http_form attribute;
+* http_path - path segment goes into the field market with http_path attribute;
+* http_body - whole body goes to the field marked with http_body attribute. Can be used one time per http input model;
+* http_body_type - is used - to specify type of body if we use http_body attribute;
+
+
