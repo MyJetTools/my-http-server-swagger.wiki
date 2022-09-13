@@ -207,6 +207,7 @@ pub struct ReadLogsByProcessInputModel {
 
 ```
 
+http_form use case
 ```rust
 #[derive(MyHttpInput)]
 pub struct AuthenticateInputContract {
