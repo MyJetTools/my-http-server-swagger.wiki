@@ -207,6 +207,16 @@ pub struct ReadLogsByProcessInputModel {
 
 ```
 
+```rust
+#[derive(MyHttpInput)]
+pub struct AuthenticateInputContract {
+    #[http_form(description = "Email of user")]
+    pub email: String,
+
+    #[http_form(description = "Password of user")]
+    pub password: String,
+}
+```
 
 ### Http output data
 
