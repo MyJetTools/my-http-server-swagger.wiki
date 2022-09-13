@@ -1,0 +1,34 @@
+
+### Create structure which is going to be an Http Action
+
+```rust
+
+#[my_http_server_swagger::http_route(
+    method: "GET",
+    route: "/api/generate",
+    description: "Generate crypto deposit address",
+    controller: "CryptoDeposit",
+    input_data: "GetCryptoDepositAddressRequest",
+    result:[
+        {status_code: 200, description: "Ok response", model: "CryptoDepositAddressesResponse"},
+    ]
+)]
+pub struct GetCryptoDepositAddressesAction {
+    app: Arc<AppContext>,
+}
+
+impl GetCryptoDepositAddressesAction {
+    pub fn new(app: Arc<AppContext>) -> Self {
+        Self { app }
+    }
+}
+
+async fn handle_request(
+    action: &GetCryptoDepositAddressesAction,
+    input_data: GetCryptoDepositAddressRequest,
+    ctx: &HttpContext,
+) -> Result<HttpOkResult, HttpFailResult> {
+   todo!("Implement);
+}
+
+```
