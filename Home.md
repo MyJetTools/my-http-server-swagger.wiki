@@ -183,6 +183,30 @@ pub enum DataSynchronizationPeriod {
 }
 ```
 
+Using http_path usecase
+
+```rust
+
+#[my_http_server_swagger::http_route(
+    method: "GET",
+    route: "/api/generate/{processId}",
+    description: "Generate crypto deposit address",
+    controller: "CryptoDeposit",
+
+    result:[
+        {status_code: 200, description: "Ok response", model: "CryptoDepositAddressesResponse"},
+    ]
+)]
+
+#[derive(MyHttpInput)]
+pub struct ReadLogsByProcessInputModel {
+    #[http_path(name = "processId"; description = "Id of Process")]
+    pub process_id: Option<String>,
+}
+
+
+```
+
 
 ### Http output data
 
