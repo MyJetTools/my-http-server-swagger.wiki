@@ -42,3 +42,48 @@ pub struct DefaultStringQueryInputModel {
     pub with_default: String, 
 }
 ```
+
+
+# Default with Enums
+
+Any Enum Case can be marked as Default
+
+```rust
+#[derive(MyHttpStringEnum)]
+pub enum MyEnumModel {
+    #[http_enum_case(id: 0, value:"myCase1", description = "My Case 1 Description", default)]
+    Case1,
+
+    #[http_enum_case(id: 1, description = "My Case 1 Description")]
+    Case2,
+
+    #[http_enum_case(id: 2, description = "My Case 1 Description")]
+    Case3,
+}
+
+#[derive(MyHttpInput)]
+pub struct MyHttpInput {
+    #[http_query(name = "myEnum", description = "a", default)]
+    pub my_enum: MyEnumModel,
+}
+```
+
+Under the hood, it generates the Default Trait and Some Auxiliary methods, which are used to create the Default Version of Enum if needed.
+```rust
+
+impl MyEnumModel {
+    pub fn create_default() -> Result<Self, my_http_server::HttpFailResult> {
+        Ok(Self::default())
+    }
+    pub fn default_as_str() -> &'static str {
+        "Case1"
+    }
+}
+
+impl std::default::Default for MyEnumModel {
+    fn default() -> Self {
+        Self::Case1
+    }
+}
+```
+
