@@ -252,10 +252,10 @@ Works with String Types only
 ```rust
 #[derive(MyHttpInput)]
 pub struct ToLowerCaseFromQuery {
-    #[http_query(name = "testToLowerString", description = "String which is going to be always lowercased", to_lowercase)]
+    #[http_query(name = "testToLowerString", to_lowercase, description = "String which is going to be always lowercased")]
     pub test_to_lower_string: String,
 
-    #[http_query(name = "testToLowerStringOpt", description = "String which is going to be always uppercased", to_uppercase)]
+    #[http_query(name = "testToLowerStringOpt", to_uppercase, description = "String which is going to be always uppercased")]
     pub test_to_lower_string_opt: Option<String>,
 }
 ```
