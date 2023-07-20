@@ -46,7 +46,7 @@ pub struct DefaultStringQueryInputModel {
 
 # Default with Enums
 
-Any Enum Case can be marked as Default
+Any Enum Case can be marked as Default.
 
 ```rust
 #[derive(MyHttpStringEnum)]
@@ -63,7 +63,7 @@ pub enum MyEnumModel {
 
 #[derive(MyHttpInput)]
 pub struct MyHttpInput {
-    #[http_query(name = "myEnum", description = "a", default)]
+    #[http_query(name = "myEnum", description = "a", default)] // <-- Default parameter without value takes the Default case of MyEnumModel
     pub my_enum: MyEnumModel,
 }
 ```
