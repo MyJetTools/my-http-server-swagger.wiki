@@ -245,6 +245,21 @@ fn validate_email(ctx: &my_http_server::HttpContext, value: &str) -> Result<(), 
 }
 ```
 
+### to_lowercase and to_uppercase
+
+Works with String Types only
+
+```rust
+#[derive(MyHttpInput)]
+pub struct ToLowerCaseFromQuery {
+    #[http_query(name = "testToLowerString", description = "String which is going to be always lowercased", to_lowercase)]
+    pub test_to_lower_string: String,
+
+    #[http_query(name = "testToLowerStringOpt", description = "String which is going to be always uppercased", to_uppercase)]
+    pub test_to_lower_string_opt: Option<String>,
+}
+```
+
 
 ### Http output data
 
